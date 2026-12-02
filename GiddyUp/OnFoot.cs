@@ -197,20 +197,21 @@ internal sealed unsafe class OnFoot : IDisposable
     }
 
     /// <summary>
-    /// Is it time to summon the mount? Smart (default): as soon as you're done, meaning no cast, no animation lock,
-    /// and no action used (a Pictomancer painting motifs, buffs, heals...) for one of your global cooldowns plus
-    /// your measured action delay, counted from the end of your last cast. A summon is a cast that would block those
-    /// actions, so it
-    /// waits for them. Otherwise: your fixed delay.
+    /// Is it time to summon the mount? Smart (default): as soon as you're done. A summon is a cast that would block your
+    /// next action, so it waits until your GCD is back (the game's own timer; a cast longer than the GCD, like a
+    /// Pictomancer's motif, counts from its end) and nothing was used since then for as long as your next action
+    /// usually takes to come (learned in your fights), plus a tick. Any action (a heal, a buff, another motif) starts
+    /// that wait over. Otherwise: your fixed delay.
     /// </summary>
     private bool TimeToMount(long now)
     {
         if (!Config.MountSmart)
             return now - _mountWantedAt >= Config.MountDelaySeconds * 1000;
-        if (ActionManager.Instance()->AnimationLock > 0)
+        if (ActionManager.Instance()->AnimationLock > 0 || ActionDismount.GcdRunning())
             return false;
-        var idleMs = Game.GcdMs(_p.Range.ActionId) + Config.ActionLagSeconds * 1000 + TickMs;
-        return now - _p.ActionDismount.LastActionAt >= idleMs;
+        var ad = _p.ActionDismount;
+        var since = Math.Max(ad.LastActionAt, Math.Max(ad.GcdBackAt, ad.CastEndedAt));
+        return now - since >= Config.PressDelaySeconds * 1000 + TickMs;
     }
 
     // ---------------- Every 100 ms ----------------

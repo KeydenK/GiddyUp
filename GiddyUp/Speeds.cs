@@ -121,6 +121,15 @@ internal sealed class Speeds
     internal float LandingSeconds(float height)
         => Math.Max(0f, height) / Math.Max(0.5f, Config.DescentSpeed) + Config.GetOffSeconds;
 
+    /// <summary>A GCD action came this long after the GCD was back (0 = pressed early and queued).</summary>
+    internal void LearnPressDelay(float seconds)
+    {
+        if (seconds is < 0f or > 1.5f)
+            return; // a pause in the fight, not a press delay
+        Config.PressDelaySeconds = Blend(Config.PressDelaySeconds, Config.PressDelaySamples++, seconds);
+        _p.MarkDirty();
+    }
+
     internal void LearnActionLag(float seconds)
     {
         if (seconds is < 0.01f or > 2f)

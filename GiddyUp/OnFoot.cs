@@ -198,21 +198,32 @@ internal sealed unsafe class OnFoot : IDisposable
 
     /// <summary>
     /// Is it time to summon the mount? Smart (default): as soon as you're done. A summon is a cast that would block your
-    /// next action, so it waits until your GCD is back (the game's own timer; a cast longer than the GCD, like a
-    /// Pictomancer's motif, counts from its end) and nothing was used since then for as long as your next action
-    /// usually takes to come (learned in your fights), plus a tick. Any action (a heal, a buff, another motif) starts
-    /// that wait over. Otherwise: your fixed delay.
+    /// next action, so it waits until your GCD is back, read live from the game's own timer (spell speed, motifs out of
+    /// combat... all included), no cast or animation is running, and nothing was used since, then one more tick. A next
+    /// action pressed early (you, or anything else; the game queues it) shows up at once, so it never gets cut off.
+    /// Otherwise: your fixed delay.
     /// </summary>
     private bool TimeToMount(long now)
     {
         if (!Config.MountSmart)
             return now - _mountWantedAt >= Config.MountDelaySeconds * 1000;
         if (ActionManager.Instance()->AnimationLock > 0 || ActionDismount.GcdRunning())
+        {
+            _gcdSeenRunning = true;
             return false;
+        }
+        if (_gcdSeenRunning)
+        {
+            _gcdSeenRunning = false;
+            _gcdBackAt = now; // the exact moment the game's timer finished (to a tick)
+        }
         var ad = _p.ActionDismount;
-        var since = Math.Max(ad.LastActionAt, Math.Max(ad.GcdBackAt, ad.CastEndedAt));
-        return now - since >= Config.PressDelaySeconds * 1000 + TickMs;
+        var since = Math.Max(ad.LastActionAt, Math.Max(_gcdBackAt, ad.CastEndedAt));
+        return now - since >= TickMs;
     }
+
+    private bool _gcdSeenRunning;
+    private long _gcdBackAt; // when the GCD (or an animation) was last seen finishing
 
     // ---------------- Every 100 ms ----------------
 

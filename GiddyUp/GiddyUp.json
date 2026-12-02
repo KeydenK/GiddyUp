@@ -18,5 +18,5 @@
   "CategoryTags": [
     "utility"
   ],
-  "Changelog": "Faster mount after a fight, without cutting anything off: Giddy Up no longer waits a whole global cooldown after your last action, but only until your global cooldown is back (after a long cast, like a motif, from its end) plus the time your next action usually takes to come, learned from your fights. About 1.5 to 2 seconds sooner in most fights. Shown in Advanced as \"Next action after the GCD\"."
+  "Changelog": "The mount after a fight now follows the game's own global cooldown timer exactly (spell speed and motifs out of combat included) and comes the moment it's back if nothing more was pressed: no learned wait anymore."
 }

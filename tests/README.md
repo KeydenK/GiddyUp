@@ -27,7 +27,7 @@ or one file: `/ctk test <your work folder>/GiddyUp/tests/04-action-dismount.json
 `GiddyUp.TestState` returns one line, `; `-separated:
 
 ```
-foot=watching; moving=0.0; mount=none; effectWait=0; ride=off; replay=0; hook=1; range=25 Heated Split Shot; rangeReady=1; cantLand=0; run=6.0(12); sprint=7.8(3); peloton=7.2(2); lag=0.30(8); press=0.05(40); trip=0; on=sprint,peloton,mount:zone|combat|gather|craft|talk,actionDismount+replay,enemy:inRange
+foot=watching; moving=0.0; mount=none; effectWait=0; ride=off; replay=0; hook=1; range=25 Heated Split Shot; rangeReady=1; cantLand=0; run=6.0(12); sprint=7.8(3); peloton=7.2(2); lag=0.30(8); trip=0; on=sprint,peloton,mount:zone|combat|gather|craft|talk,actionDismount+replay,enemy:inRange
 ```
 
 | key | meaning |
@@ -44,7 +44,6 @@ foot=watching; moving=0.0; mount=none; effectWait=0; ride=off; replay=0; hook=1;
 | `cantLand` | 1 after the game ignored a flying landing and its re-press: the next Dismount waits until you've moved 1.5 y and hold still |
 | `run`/`sprint`/`peloton` | learned speed (y/s) and number of samples (0 = still the default) |
 | `lag` | learned action delay (s) and samples |
-| `press` | learned time (s) between the GCD coming back and the next GCD action in fights (0 = queued early), and samples; the smart mount waits for the GCD to be back plus this plus a tick |
 | `trip` | 1 during a Beeline trip (Beeline then decides mounting) |
 | `on` | enabled features |
 

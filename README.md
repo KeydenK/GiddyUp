@@ -26,10 +26,9 @@ speeds so it never gets in your way.
     crafting log or a quest giver with several quests doesn't get a mount in the way).
 
   Each one can be switched off or set to "right away" / "when you move".
-- **Waits until you're done.** After a fight the mount comes as soon as your global cooldown is back (after a
-  long cast, from its end) and no action followed in the time your next one usually takes (learned from your
-  fights): a Pictomancer can paint motifs, a healer can top people up, you can press your buffs. (Or pick a
-  fixed delay.)
+- **Waits until you're done.** After a fight the mount comes the moment your global cooldown is back and
+  nothing more is coming (an action pressed a bit early, which the game queues, counts): a Pictomancer can paint
+  motifs, a healer can top people up, you can press your buffs. (Or pick a fixed delay.)
 - **Gets you off the mount when you use an action** the game won't let you use mounted, and then uses that action
   for you (can be turned off). Flying, you land first.
 - **Gets you off for an enemy you target**: once it's within your attack range (the longest attack your job can always
@@ -89,7 +88,7 @@ Settings: `/giddyup`. Everything is on by default; each option explains itself w
 | Gathering or fishing | Mount up after it | On, when you move |
 | Crafting | Mount up after it | On, when you move |
 | Talking to someone or using something | Mount up after a conversation or after using a quest object, switch, chest... | On, when you move |
-| Mount as soon as you're done | Wait until your global cooldown is back and no action followed in the time your next one usually takes (learned). Off: a fixed delay instead | On |
+| Mount as soon as you're done | Mount the moment your global cooldown is back and nothing more was pressed (not casting). Off: a fixed delay instead | On |
 | Mount | Mount Roulette or any mount you've unlocked (searchable list) | Mount Roulette |
 
 **Dismounting**

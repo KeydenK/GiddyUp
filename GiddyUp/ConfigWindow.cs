@@ -144,10 +144,11 @@ internal sealed unsafe class ConfigWindow : Window
         ImGuiHelpers.ScaledDummy(2);
 
         Check("Mount as soon as you're done", () => Config.MountSmart, v => Config.MountSmart = v,
-              "Giddy Up waits until you're done: your global cooldown is back (after a long cast, from its end) and "
-            + "no action came for as long as your next one usually takes (learned from your fights). So after a "
-            + "fight, a Pictomancer can paint motifs, a healer can top people up, and you can press your buffs: "
-            + "summoning a mount is a cast that would block all that. Turn this off to pick a fixed delay instead.");
+              "Giddy Up waits until you're done: your global cooldown is back (the game's own timer), no cast or "
+            + "animation is running, and nothing was pressed meanwhile (a press made a bit early, which the game "
+            + "queues, counts). So after a fight, a Pictomancer can paint motifs, a healer can top people up, and you "
+            + "can press your buffs: summoning a mount is a cast that would block all that. Turn this off to pick a "
+            + "fixed delay instead.");
         if (!Config.MountSmart)
         {
             ImGui.Indent();
@@ -232,7 +233,6 @@ internal sealed unsafe class ConfigWindow : Window
                 Row("Landing (descent)",  $"{Config.DescentSpeed:0.0} y/s down", Config.DescentSamples);
                 Row("Getting off",        $"{Config.GetOffSeconds:0.00} s", Config.GetOffSamples);
                 Row("Action delay",       $"{Config.ActionLagSeconds * 1000:0} ms", Config.ActionLagSamples);
-                Row("Next action after the GCD", $"{Config.PressDelaySeconds * 1000:0} ms", Config.PressDelaySamples);
             }
         }
         if (ImGui.Button("Reset to defaults"))

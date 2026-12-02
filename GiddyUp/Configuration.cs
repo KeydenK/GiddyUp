@@ -73,15 +73,12 @@ public sealed class Configuration : Dalamud.Configuration.IPluginConfiguration
     /// <summary>From using an action to its effect showing up on you (server round trip).</summary>
     public float ActionLagSeconds { get; set; } = 0.3f;
     public int ActionLagSamples { get; set; }
-    /// <summary>How long after your GCD comes back the next GCD action usually comes (learned in fights; 0 = queued early).</summary>
-    public float PressDelaySeconds { get; set; } = 0.3f;
-    public int PressDelaySamples { get; set; }
 
     public void ResetLearned()
     {
         RunSpeed = 6f; SprintSpeed = 7.8f; SprintSeconds = 20f; JogSpeed = 7.2f; PelotonSpeed = 7.2f;
-        DescentSpeed = 10f; GetOffSeconds = 1f; ActionLagSeconds = 0.3f; PressDelaySeconds = 0.3f;
-        RunSamples = SprintSamples = JogSamples = PelotonSamples = DescentSamples = GetOffSamples = ActionLagSamples = PressDelaySamples = 0;
+        DescentSpeed = 10f; GetOffSeconds = 1f; ActionLagSeconds = 0.3f;
+        RunSamples = SprintSamples = JogSamples = PelotonSamples = DescentSamples = GetOffSamples = ActionLagSamples = 0;
     }
 
     /// <summary>Write what Giddy Up does (and why) to the Dalamud log at Information level. Always on in dev builds.</summary>

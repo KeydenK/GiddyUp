@@ -101,50 +101,17 @@ internal sealed unsafe class ActionDismount : IDisposable
         if (type is ActionType.Action or ActionType.Item && !Game.OwnCall && !_replaying
             && !(type == ActionType.Action && id is Game.PelotonAction or Game.SprintAction))
         {
-            var now = Environment.TickCount64;
-            LastActionAt = now;
-            if (type == ActionType.Action)
-                NoteGcd(id, now);
+            LastActionAt = Environment.TickCount64;
         }
     }
 
     /// <summary>The game's recast group of the global cooldown.</summary>
     internal const int GcdGroup = 57;
 
-    /// <summary>When the GCD started by the last GCD action is expected to be back (0 = unknown).</summary>
-    internal long GcdBackAt { get; private set; }
-
     /// <summary>When your last cast ended: a cast longer than the GCD makes the next one possible only then.</summary>
     internal long CastEndedAt { get; private set; }
 
-    private uint _lastGcdId;
-    private long _lastGcdNoteAt;
-
-    /// <summary>
-    /// A GCD action was asked for: in fights, learn how long after the GCD was back it came (how quickly the next one
-    /// usually follows), then note when this one's GCD will be back. Each press reaches both hooks: counted once.
-    /// </summary>
-    private void NoteGcd(uint id, long now)
-    {
-        var am = ActionManager.Instance();
-        if (am->GetRecastGroup((int)ActionType.Action, id) != GcdGroup)
-            return;
-        if (id == _lastGcdId && now - _lastGcdNoteAt < 100)
-            return;
-        _lastGcdId = id;
-        _lastGcdNoteAt = now;
-        if (Plugin.Condition[ConditionFlag.InCombat] && GcdBackAt != 0)
-        {
-            var back = Math.Max(GcdBackAt, CastEndedAt);
-            _p.Speeds.LearnPressDelay(Math.Max(0, now - back) / 1000f); // pressed before it was back = queued = 0
-        }
-        // Pressed early, it goes off when the running GCD ends; then a new one starts.
-        var detail = am->GetRecastGroupDetail(GcdGroup);
-        var startsIn = detail != null && detail->IsActive ? Math.Max(0f, detail->Total - detail->Elapsed) : 0f;
-        GcdBackAt = now + (long)(startsIn * 1000) + (long)Game.GcdMs(id);
-    }
-
-    /// <summary>The GCD is running right now (from the game itself).</summary>
+    /// <summary>The GCD is running right now (the game's own timer, whatever changed it: spell speed, out of combat...).</summary>
     internal static bool GcdRunning()
     {
         var detail = ActionManager.Instance()->GetRecastGroupDetail(GcdGroup);
